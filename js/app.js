@@ -279,8 +279,8 @@ function init() {
 
 	help.addEventListener("click", () => {
 		const coop = start.hidden && state ? state.mode === "cooperative" : coopRadio.checked;
-		normalRules.hidden = coop;
-		coopRules.hidden = !coop;
+		normalRules.open = !coop;
+		coopRules.open = coop;
 		rules.showModal();
 		rules.scrollTop = 0;
 	});

@@ -106,7 +106,7 @@ h1, h2, h3, p {
     margin: 0;
 }
 
-h1, h2, h3, legend, strong {
+h1, h2, h3, legend, #setup strong {
     font-family: var(--display);
     line-height: 1.12;
 }
@@ -276,7 +276,7 @@ label {
     stroke-width: 2.5;
 }
 
-strong {
+#setup strong {
     display: block;
     font-size: 1.55rem;
     color: var(--ink);
@@ -353,7 +353,31 @@ dialog p, #info {
 
 #rules strong {
     color: var(--ink);
-    font-family: inherit;
+}
+
+#rules ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: var(--subtle);
+}
+
+#rules li {
+    margin-top: 0.5rem;
+}
+
+#rules details {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--edge);
+}
+
+#rules summary {
+    padding-block: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#rules summary + p {
+    margin-top: 0;
 }
 
 #result {
@@ -650,7 +674,7 @@ dialog p, #info {
     #setup label { padding: 0.875rem; font-size: 0.8125rem; }
     #setup label svg { height: 1.7rem; }
     #setup input { top: 0.85rem; right: 0.85rem; width: 1.125rem; height: 1.125rem; }
-    strong { font-size: 1.3rem; margin-top: 0.6rem; }
+    #setup strong { font-size: 1.3rem; margin-top: 0.6rem; }
     .primary { min-height: 3.25rem; font-size: 1.0625rem; }
     header, #actions { gap: 0.4rem; }
     header { padding-block: 0.75rem; font-size: 0.875rem; }
@@ -687,7 +711,7 @@ dialog p, #info {
     #setup label { padding: 0.4rem 0.75rem; font-size: 0.8125rem; }
     #setup input { top: 0.4rem; right: 0.75rem; width: 1.2rem; height: 1.2rem; }
     #setup label svg { height: 1.35rem; }
-    strong { margin-top: 0.35rem; font-size: 1.25rem; }
+    #setup strong { margin-top: 0.35rem; font-size: 1.25rem; }
     legend { margin-bottom: 0.5rem; font-size: 0.8rem; }
     .primary { min-height: 2.75rem; }
     #modal { padding-block: 0; }
