@@ -25,7 +25,7 @@ export function connectRoom({ session, mode, onState, onStatus, onEnd }) {
 	function retry() {
 		disconnect();
 		if (!session) {
-			onEnd("Live ist nicht erreichbar. Ihr könnt lokal spielen.");
+			onEnd("Live ist nicht erreichbar.");
 			return;
 		}
 		onStatus("Verbindung unterbrochen. Verbinde erneut …");
@@ -49,8 +49,15 @@ export function connectRoom({ session, mode, onState, onStatus, onEnd }) {
 
 	function open() {
 		disconnect();
-		socket = new WebSocket(`${endpoint}/${session?.code ?? "new"}`);
-		deadline = setTimeout(retry, 12000);
+		try {
+			socket = new WebSocket(`${endpoint}/${session?.code ?? "new"}`);
+		} catch (error) {
+			console.warn("Could not open room connection", error);
+			// Let the caller store the connection before reporting a failed start.
+			queueMicrotask(retry);
+			return;
+		}
+		deadline = setTimeout(retry, session ? 12000 : 5000);
 		socket.onopen = () => {
 			socket.send(JSON.stringify(session ? { type: "join", token: session.token } : { type: "create", mode }));
 		};
@@ -87,11 +94,5 @@ export function connectRoom({ session, mode, onState, onStatus, onEnd }) {
 
 	onStatus("Verbinde …");
 	open();
-	return {
-		send,
-		leave() {
-			send({ type: "end" });
-			disconnect();
-		},
-	};
+	return { send, disconnect };
 }

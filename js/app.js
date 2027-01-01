@@ -33,23 +33,36 @@ let solving = false;
 DOM references
 ---------------------------------------------------------------------------------------------------*/
 
-const logo = document.querySelector("h1");
+const start = document.querySelector("#start");
+const board = document.querySelector("#board");
+const menu = document.querySelector("#menu");
+const menuLabel = menu.querySelector("span");
+const actions = document.querySelector("#actions");
+const resetButton = document.querySelector("#reset");
+const result = document.querySelector("#result");
+const resultTitle = result.querySelector("h2");
+const resultReason = result.querySelector("p");
+const resultScores = result.querySelectorAll(".teams");
+const nextRound = document.querySelector("#nextRound");
+const rules = document.querySelector("#rules");
+const help = document.querySelector("#help");
+const setup = document.querySelector("#setup");
+const startLabel = setup.querySelector("button span");
 const gameGrid = document.querySelector("#GameGrid");
 const cards = [...gameGrid.querySelectorAll(".card")];
-const modeSwitch = document.querySelector("#modeSwitch");
 const normalRadio = document.querySelector("#optionNormal");
 const coopRadio = document.querySelector("#optionCoop");
-const playerSwitch = document.querySelector("#playerSwitch");
-const leftRadio = document.querySelector("#optionLeft");
-const rightRadio = document.querySelector("#optionRight");
+const turn = document.querySelector("#turn");
+const clueGiver = document.querySelector("#clueGiver");
+const endTurn = document.querySelector("#endTurn");
 const scoreLeft = document.querySelector("#scoreLeft");
 const scoreRight = document.querySelector("#scoreRight");
 const leftCounter = scoreLeft.querySelector("span");
 const rightCounter = scoreRight.querySelector("span");
 const modal = document.querySelector("#modal");
 
-const localButton = document.querySelector("#local");
-const liveButton = document.querySelector("#live");
+const scanTitle = modal.querySelector("h2");
+const backToStart = document.querySelector("#backToStart");
 const info = document.querySelector("#info");
 const codes = document.querySelector("#codes");
 const showBoard = document.querySelector("#showBoard");
@@ -66,9 +79,10 @@ function render(next) {
 	const coop = state.mode === "cooperative";
 	normalRadio.checked = !coop;
 	coopRadio.checked = coop;
-	playerSwitch.classList.toggle("hidden", !coop);
-	leftRadio.checked = state.active === "left";
-	rightRadio.checked = state.active === "right";
+	turn.hidden = !coop || Boolean(state.result);
+	if (!turn.hidden) {
+		clueGiver.textContent = state.active === "left" ? "Links gibt Hinweise" : "Rechts gibt Hinweise";
+	}
 	scoreLeft.className = coop ? "teams green" : "teams blue";
 	scoreRight.className = coop ? "teams green" : "teams red";
 	scoreLeft.firstChild.textContent = coop ? "Punkte: " : "Team Blau: ";
@@ -86,13 +100,36 @@ function render(next) {
 		setTimeout(() => {
 			if (next === state) {
 				solving = false;
-				alert(state.result);
 				solve();
+				if (!board.hidden && !rules.open) {
+					showResult();
+				}
 			}
 		}, 500);
 	} else if (state.result) {
 		solve();
+	} else {
+		result.close();
 	}
+}
+
+function showResult() {
+	const black = state.revealed.indexOf("black");
+	const outOfTime = state.result === "Ihr habt verloren!";
+	result.classList.toggle("black-card", black !== -1);
+	result.classList.toggle("out-of-time", outOfTime);
+	resultTitle.textContent = state.result;
+	resultReason.hidden = black === -1 && !outOfTime;
+	if (black !== -1) {
+		resultReason.textContent = `„${state.words[black]}“ war die schwarze Karte.`;
+	} else if (outOfTime) {
+		resultReason.textContent = "Ihr habt ohne Zeitmarker eine neutrale Karte aufgedeckt.";
+	}
+	[scoreLeft, scoreRight].forEach((score, i) => {
+		resultScores[i].className = score.className;
+		resultScores[i].textContent = score.textContent;
+	});
+	result.showModal();
 }
 
 function solve() {
@@ -105,16 +142,44 @@ function solve() {
 	});
 }
 
-function showPanel(message = "") {
-	modal.classList.remove("invisible");
+function showScreen(screen) {
+	if (screen !== board) {
+		result.close();
+	}
+	start.hidden = screen !== start;
+	board.hidden = screen !== board;
+	modal.hidden = screen !== modal;
+	actions.hidden = board.hidden;
+	menu.hidden = waiting || (!state && screen === start);
+	menuLabel.textContent = screen === start ? "Zurück" : "Menü";
+	if (screen === start) {
+		startLabel.textContent = state ? "Neue Runde starten" : "Spiel starten";
+		coopRadio.checked = state?.mode === "cooperative";
+		normalRadio.checked = !coopRadio.checked;
+	}
 	codes.replaceChildren();
-	localButton.disabled = !room && !waiting;
-	liveButton.disabled = !localButton.disabled;
-	showBoard.hidden = waiting;
-	info.textContent = message ||
-		(room ? "Wörter und Farben auf dem Handy · Einmal scannen" : "Farben auf dem Handy · Offline spielbar");
-	if (waiting) {
-		return;
+}
+
+function showConnection(message) {
+	waiting = true;
+	showScreen(modal);
+	scanTitle.hidden = true;
+	showBoard.hidden = true;
+	backToStart.hidden = !history.state?.board;
+	info.textContent = message;
+}
+
+function showPanel() {
+	showScreen(modal);
+	scanTitle.hidden = false;
+	showBoard.hidden = false;
+	backToStart.hidden = true;
+	if (game) {
+		info.textContent = "Live ist nicht erreichbar. Ihr spielt lokal und seht auf dem Handy nur Farben.";
+	} else {
+		info.textContent = state.mode === "cooperative"
+			? "Scannt jeweils eure Seite und haltet die Codekarte geheim."
+			: "Wer Hinweise gibt, scannt den QR-Code. Beide Teams nutzen dieselbe Karte.";
 	}
 	showInvites = true;
 	for (const [side, value] of Object.entries(invites ?? game.maps)) {
@@ -134,49 +199,33 @@ function showPanel(message = "") {
 }
 
 function closePanel() {
-	if (!waiting) {
-		showInvites = false;
-		modal.classList.add("invisible");
-		codes.replaceChildren();
-	}
+	showInvites = false;
+	showScreen(board);
 }
 
 /* --------------------------------------------------------------------------------------------------
 Local games and connected rooms
 ---------------------------------------------------------------------------------------------------*/
 
-function startLocal(mode, message) {
-	const keepDeal = waiting && game;
-	room?.leave();
+function startLocal(mode) {
 	room = null;
-	invites = null;
 	waiting = false;
-	showCodes.hidden = true;
-	if (history.state?.board) {
-		history.replaceState(null, "");
-	}
-	if (!keepDeal) {
-		game = deal(mode, wordList, state?.words);
-	}
+	game = deal(mode, wordList, state?.words);
 	render(view(game, "board"));
-	showPanel(message);
+	showPanel();
 }
 
-function startLive(session) {
-	const mode = state?.mode ?? "competitive";
+function startLive(mode, session) {
+	showInvites = !session;
 
 	room = connectRoom({
 		session,
 		mode,
-		onStatus(message) {
-			waiting = true;
-			showPanel(message);
-		},
+		onStatus: showConnection,
 		onState(message) {
 			if (!invites) {
 				history.replaceState({ board: message.session }, "");
 				game = null;
-				showCodes.hidden = false;
 			}
 			const changedMode = state && state.mode !== message.state.mode;
 			waiting = false;
@@ -189,7 +238,12 @@ function startLive(session) {
 			}
 		},
 		onEnd(message) {
-			startLocal(state?.mode ?? mode, message);
+			// Only a failed room creation may generate a local board.
+			if (history.state?.board) {
+				showConnection(message);
+			} else {
+				startLocal(mode);
+			}
 		},
 	});
 }
@@ -201,7 +255,11 @@ function act(action) {
 	if (room) {
 		room.send(action);
 	} else if (action.type === "deal") {
-		startLocal(action.mode);
+		if (navigator.onLine === false) {
+			startLocal(action.mode);
+		} else {
+			startLive(action.mode);
+		}
 	} else if (play(game, action)) {
 		render(view(game, "board"));
 	}
@@ -217,11 +275,26 @@ function init() {
 		autoReloadOnSwUpdate: AUTO_RELOAD_ON_SW_UPDATE,
 	});
 
-	logo.addEventListener("click", reset);
-	modeSwitch.addEventListener("change", () => {
+	help.addEventListener("click", () => rules.showModal());
+	menu.addEventListener("click", () => {
+		if (start.hidden) {
+			showScreen(start);
+		} else if (showInvites) {
+			showPanel();
+		} else {
+			closePanel();
+		}
+	});
+	setup.addEventListener("submit", (event) => {
+		event.preventDefault();
 		act({ type: "deal", mode: coopRadio.checked ? "cooperative" : "competitive" });
 	});
-	playerSwitch.addEventListener("change", () => act({ type: "switch" }));
+	resetButton.addEventListener("click", reset);
+	nextRound.addEventListener("click", () => {
+		result.close();
+		reset();
+	});
+	endTurn.addEventListener("click", () => act({ type: "switch" }));
 	gameGrid.addEventListener("click", (event) => {
 		const index = cards.indexOf(event.target);
 		if (index < 0 || showInvites || waiting || solving) {
@@ -233,23 +306,28 @@ function init() {
 			act({ type: "reveal", index });
 		}
 	});
-	modal.addEventListener("click", (event) => {
-		if (event.target === modal || codes.contains(event.target) || event.target === showBoard) {
+	codes.addEventListener("click", (event) => {
+		if (event.target.closest(".qrcode")) {
 			closePanel();
 		}
 	});
+	showBoard.addEventListener("click", closePanel);
 	showCodes.addEventListener("click", () => showPanel());
-	liveButton.addEventListener("click", () => startLive());
-	localButton.addEventListener("click", () => {
-		if (!invites || confirm("Live-Spiel verlassen und eine neue lokale Runde starten?")) {
-			startLocal(state?.mode ?? "competitive");
-		}
+	backToStart.addEventListener("click", () => {
+		room.disconnect();
+		history.replaceState(null, "");
+		room = null;
+		invites = null;
+		state = null;
+		waiting = false;
+		showInvites = false;
+		showScreen(start);
 	});
 
 	if (history.state?.board) {
-		startLive(history.state.board);
+		startLive("competitive", history.state.board);
 	} else {
-		startLocal("competitive");
+		showScreen(start);
 	}
 }
 

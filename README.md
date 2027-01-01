@@ -3,7 +3,7 @@
 [Play Codenames in your browser](https://tehes.github.io/codenames/)
 
 Play in German around one shared screen. Split into two teams or work together
-to find 15 agents. Everyone sees the same 5 × 5 grid of words.
+to find 15 green words. Everyone sees the same 5 × 5 grid of words.
 The players giving clues scan a QR code to see a secret color map on their phones.
 
 Imagine **Krone**, **Kiefer** and **Stamm** are all yours. The clue *Wald – 3*
@@ -15,49 +15,56 @@ Give your clue out loud using one word and the number of cards it connects.
 The guessers discuss the clue and tap a word on the shared board to reveal its
 color. The board keeps score and the phones show who starts.
 
-### Local or live
+### Starting a game
 
-Choose **Lokal** for a simple color map that works offline once cached.
-Scan again after each new deal. Reloading the board starts a fresh round.
-
-Choose **Live** before scanning to see the words on each phone in their
+Choose **Normal** or **Coop** and tap **Spiel starten**. The board connects
+automatically. Scan the QR code to see the words on each phone in their
 secret colors. Revealed words are crossed out automatically. In Coop, a
 neutral guess crosses out the word for one side and leaves it marked for
 the other. Only the shared board can reveal words.
 
-Tap **Codenames** to deal again. Connected phones follow along without
-another scan. Reloading the same tab restores a live game. Use **Live · QR-Codes**
-to reconnect a phone or return to local play. Changing between Normal and
-Coop starts a new round and requires a fresh scan.
+Tap **Neue Runde** to deal again. Connected phones follow along without
+another scan. Reloading the same tab restores a live game. Tap **QR-Codes**
+to reconnect a phone. Choose **Menü** to change the setup or **Zurück** to
+return to the current game. Switching between Normal and Coop starts a new
+round and requires a fresh scan.
+
+If the board cannot connect at the start, it deals locally. Each phone shows
+only the colors. Scan again after each local deal. If a live game loses its
+connection, it reconnects to the same room and keeps your progress.
+
+Both the shared board and the phones follow the device’s light or dark color
+scheme automatically.
 
 ### Normal · Two teams
 
-Both spymasters scan the same QR code. Once they have the code card on their
+The clue givers on both teams scan the same QR code. Once they have the code card on their
 phones, tap the QR code on the shared screen to reveal the words.
 
-The starting team has nine agents to find and the other team has eight.
-Find all your agents first to win. A wrong guess can uncover an opponent’s
-agent, and revealing the black assassin ends the game.
+The starting team has nine words to find and the other team has eight.
+Find all your words first to win. A wrong guess can uncover an opponent’s
+word, and revealing the black card ends the game.
 
 ### Coop · One shared goal
 
 Each side scans its own QR code and keeps its map hidden from the other side.
-Both maps show nine green agents. Exactly three positions overlap, so together
-you need to find **15 different agents**. A word that is safe on one map can
-be the assassin on the other.
+Both maps show nine green words. Exactly three positions overlap, so together
+you need to find **15 different words**. A word that is safe on one map can
+be black on the other.
 
-Use **Links** (left) and **Rechts** (right) to select the map of the player
-giving the clue. You start with nine time tokens. Switching sides costs a token,
-and a neutral guess switches sides automatically. Once you run out of tokens,
-another neutral guess ends the game.
+The board shows who gives clues. Tap **Zug beenden** on the board to end
+your turn. In live games, the guessing side can also end the turn from
+their phone. A neutral guess ends it automatically. Each turn uses one of your nine time
+tokens, even if the other side has finished and you keep giving clues.
+Once you run out of tokens, another neutral guess ends the game.
 
 ## How it works
 
 The [game](js/game.js) draws 25 cards from a [list of 300 German words](data/words.json).
-When you start another round on the same page, the previous 25 words sit out
-for one round.
+When you start another round in the same room or play consecutive local
+rounds, the previous 25 words sit out for one round.
 
-To keep agents from bunching up, the game places cards in random positions.
+To keep colors from bunching up, the game places cards in random positions.
 A breadth-first search checks all eight directions, including diagonals,
 before accepting a placement. No connected group of one color exceeds four
 cards.
@@ -66,7 +73,7 @@ The built-in [QR code generator](js/qr.js) renders an SVG directly in the
 browser. In local play the link encodes one digit per square and the starting
 side. The [code card](js/spymaster.js) reconstructs the map from the link.
 
-In Live, the QR code carries a private invitation. A [Cloudflare Worker](api/main.js)
+In a live game, the QR code carries a private invitation. A [Cloudflare Worker](api/main.js)
 runs the same game logic in a Durable Object for each room. It sends a separate
 view to each device over WebSockets. The board receives the public moves and
 each phone receives its own key. Rooms expire after six hours without a move.

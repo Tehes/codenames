@@ -4,7 +4,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#333">
+	<meta name="theme-color" content="#faf7ef" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#1c1c26" media="(prefers-color-scheme: dark)">
 
 	<title>Codenames</title>
 
@@ -31,69 +32,147 @@
 
 <body class="game">
 	<header>
-		<div>
-			<h1>Codenames</h1>
-			<div class="segmented-toggle" id="modeSwitch">
-				<input type="radio" name="mode" id="optionNormal" checked>
-				<label for="optionNormal" class="normal-label">Normal</label>
-				<input type="radio" name="mode" id="optionCoop">
-				<label for="optionCoop" class="coop-label">Coop</label>
-				<div class="segmented-bg"></div>
-			</div>
-			<div class="segmented-toggle hidden" id="playerSwitch">
-				<input type="radio" name="activePlayer" id="optionLeft" checked>
-				<label for="optionLeft" class="left-label">Links</label>
-				<input type="radio" name="activePlayer" id="optionRight">
-				<label for="optionRight" class="right-label">Rechts</label>
-				<div class="segmented-bg"></div>
-			</div>
-			<div class="score">
-				<div id="scoreLeft" class="teams blue">Team Blau: <span>0</span></div>
-				<div id="scoreRight" class="teams red">Team Rot: <span>0</span></div>
-			</div>
+		<button type="button" id="menu" hidden>
+			<svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+			<span>Menü</span>
+		</button>
+		<div id="actions" hidden>
+			<button type="button" id="showCodes" title="QR-Codes"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm7 0v3m-7 4h3m4 0h-.1"/></svg><span>QR-Codes</span></button>
+			<button type="button" id="reset">
+				<svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>
+				Neue Runde
+			</button>
 		</div>
+		<button type="button" id="help" title="Spielregeln">
+			<svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+			<span>Spielregeln</span>
+		</button>
 	</header>
-	<div id="GameGrid">
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-		<div class="card"></div>
-	</div>
-	<div id="modal" class="invisible">
-		<div class="panel">
-			<div class="connection">
-				<button id="local" type="button">Lokal</button>
-				<button id="live" type="button">Live</button>
-			</div>
-			<p id="info"></p>
-			<div id="codes"></div>
-			<button id="showBoard" type="button">Spielbrett anzeigen</button>
+
+	<main id="start">
+		<div class="brand">
+			<img src="svg/cards.svg" alt="" width="560" height="302">
+			<h1>Codenames</h1>
 		</div>
-	</div>
+		<form id="setup">
+			<fieldset id="modeSwitch">
+				<legend>Spielmodus</legend>
+				<label>
+					<input type="radio" name="mode" id="optionNormal" checked>
+					<svg viewBox="0 0 48 36">
+						<rect x="4" y="6" width="17" height="25" rx="3" fill="var(--blue)" transform="rotate(-13 12 18)"/>
+						<rect x="27" y="6" width="17" height="25" rx="3" fill="var(--red)" transform="rotate(13 36 18)"/>
+					</svg>
+					<strong>Normal</strong>
+					Team gegen Team
+				</label>
+				<label>
+					<input type="radio" name="mode" id="optionCoop">
+					<svg viewBox="0 0 48 36">
+						<rect x="9" y="6" width="18" height="25" rx="3" fill="var(--green)" transform="rotate(-14 18 18)"/>
+						<rect x="21" y="5" width="18" height="25" rx="3" fill="var(--green)" transform="rotate(10 30 18)"/>
+					</svg>
+					<strong>Coop</strong>
+					Gemeinsam
+				</label>
+			</fieldset>
+			<button type="submit" class="primary"><span>Spiel starten</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+		</form>
+	</main>
+
+	<section id="modal" hidden>
+		<h2>Codekarten scannen</h2>
+		<p id="info"></p>
+		<div id="codes"></div>
+		<button type="button" class="primary" id="showBoard">Spielbrett anzeigen<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+		<button type="button" id="backToStart" hidden>Zum Start</button>
+	</section>
+
+	<section id="board" hidden>
+		<div class="score">
+			<div id="scoreLeft" class="teams blue">Team Blau: <span>0</span></div>
+			<div id="scoreRight" class="teams red">Team Rot: <span>0</span></div>
+			<div id="turn" hidden>
+				<span id="clueGiver"></span>
+				<button type="button" id="endTurn">Zug beenden
+					<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+				</button>
+			</div>
+		</div>
+		<div id="GameGrid">
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+			<button class="card" type="button"></button>
+		</div>
+	</section>
+
+	<dialog id="result">
+		<form method="dialog">
+			<button class="icon" title="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+			<img src="svg/cards.svg" alt="" width="560" height="302">
+			<svg class="last-card" viewBox="0 0 144 100">
+				<g transform="rotate(-10 72 50)">
+					<rect x="41" y="12" width="62" height="80" rx="9" fill="#22212c"/>
+					<rect x="41" y="8" width="62" height="80" rx="9" fill="var(--black)"/>
+					<path class="cross" d="M60 36l24 24m0-24L60 60" stroke="white" stroke-width="8"/>
+					<path class="hourglass" d="M56 26h32v5q0 11-13 17 13 6 13 17v5H56v-5q0-11 13-17-13-6-13-17Z" fill="var(--yellow)"/>
+				</g>
+				<path d="M16 33l11 6M16 54l10-2m91 4 11-4m-11 17 9 5" stroke="var(--ink)"/>
+			</svg>
+			<h2 tabindex="-1" autofocus></h2>
+			<p hidden></p>
+			<div class="score">
+				<div class="teams"></div>
+				<div class="teams"></div>
+			</div>
+			<button type="button" class="primary" id="nextRound">Neue Runde
+				<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+			</button>
+			<button class="solution">Auflösung ansehen</button>
+		</form>
+	</dialog>
+
+	<dialog id="rules">
+		<form method="dialog">
+			<h2>Spielregeln</h2>
+			<button class="icon" title="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+		</form>
+		<p>Wer Hinweise gibt, scannt den QR-Code und hält die Codekarte geheim. Nennt ein Wort und eine Zahl, zum Beispiel „Wald, drei“. Die anderen beraten sich und tippen die passenden Wörter einzeln auf dem Spielbrett an.</p>
+		<h3>Normal</h3>
+		<p>Beide Teams nutzen dieselbe Codekarte. Das Startteam sucht neun Wörter, das andere acht. Nach einem falschen Tipp oder wenn ihr aufhört, ist das andere Team dran. Wer zuerst alle eigenen Wörter aufdeckt, gewinnt. Bei Schwarz verliert das ratende Team.</p>
+		<h3>Coop</h3>
+		<p>Scannt je eine Karte für Links und Rechts. Das Brett zeigt, wer Hinweise gibt. Zusammen sucht ihr 15 grüne Wörter. Drei davon sind auf beiden Karten grün. Vorsicht, ein grünes Wort kann auf der anderen Karte schwarz sein!</p>
+		<p>Tippt auf „Zug beenden“, wenn ihr aufhört zu raten. Das geht am Brett und im Live-Spiel auch auf der Codekarte der ratenden Seite. Ein neutraler Tipp beendet den Zug automatisch. Jeder Zug kostet einen Zeitmarker, auch wenn die andere Seite schon fertig ist und ihr weiter Hinweise gebt.</p>
+		<p>Ein gelber Rand bedeutet, dass die andere Seite das Wort noch raten kann. Ohne Zeitmarker verliert ihr beim nächsten neutralen Tipp. Schwarz beendet das Spiel sofort.</p>
+		<h3>Codekarten</h3>
+		<p>Auf dem Handy seht ihr die Wörter in ihren Farben. Aufgedeckte Wörter werden durchgestrichen. Die nächste Runde erscheint automatisch.</p>
+		<p>Kommt beim Start keine Verbindung zustande, spielt ihr lokal. Die Codekarten zeigen dann nur Farben. Scannt sie für jede Runde neu.</p>
+	</dialog>
+
 	<footer>
 		<span>made by Tehes</span>
-		<button id="showCodes" type="button" hidden>Live · QR-Codes</button>
 		<div class="social">
 			<a href="https://github.com/Tehes" target="_blank" rel="noopener">
 				<img src="svg/github.svg" width="24" height="24" alt="GitHub">

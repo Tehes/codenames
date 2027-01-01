@@ -7,11 +7,13 @@ const names = { left: "Links", right: "Rechts", blue: "Team Blau", red: "Team Ro
 const grid = document.querySelector("#GameGrid");
 const cards = grid.querySelectorAll(".card");
 const heading = document.querySelector("h1");
+const endTurn = document.querySelector("#endTurn");
 const status = document.querySelector("#status");
 const invitation = /^#[a-f0-9]{16}\.[a-f0-9-]{36}$/;
 
-function render({ state, role }) {
+function render({ state, role, canEndTurn }) {
 	grid.classList.remove("hidden");
+	endTurn.hidden = !canEndTurn;
 	heading.textContent = role === "both" ? `${names[state.starter]} beginnt` : `Deine Karte · ${names[role]}`;
 	status.textContent = state.result ||
 		(state.active ? `${names[state.active]} gibt Hinweise · Zeitmarker: ${state.tokens}` : "Live");
@@ -27,6 +29,7 @@ function render({ state, role }) {
 
 function showStatus(message) {
 	grid.classList.add("hidden");
+	endTurn.hidden = true;
 	heading.textContent = "Codekarte";
 	status.hidden = false;
 	status.textContent = message;
@@ -63,7 +66,8 @@ function init() {
 		return;
 	}
 	document.body.classList.add("live");
-	connectRoom({ session, onState: render, onStatus: showStatus, onEnd: showStatus });
+	const room = connectRoom({ session, onState: render, onStatus: showStatus, onEnd: showStatus });
+	endTurn.addEventListener("click", () => room.send({ type: "switch" }));
 }
 
 globalThis.spymaster = { init };
