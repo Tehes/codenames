@@ -557,6 +557,7 @@ dialog p, #info {
     font: 600 clamp(0.875rem, min(2.45vw, 4.1dvh), 2rem)/1.2 var(--display);
     text-transform: uppercase;
     hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
     overflow-wrap: anywhere;
     border-radius: clamp(0.5rem, 1.5vw, 1rem);
     box-shadow: 0 3px var(--edge);
