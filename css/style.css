@@ -340,6 +340,22 @@ dialog p, #info {
     color: var(--subtle);
 }
 
+#rules {
+    padding-top: 0;
+}
+
+#rules form {
+    position: sticky;
+    top: 0;
+    padding-block: 1rem 0.5rem;
+    background: var(--surface);
+}
+
+#rules strong {
+    color: var(--ink);
+    font-family: inherit;
+}
+
 #result {
     width: min(92vw, 26rem);
     text-align: center;

@@ -159,16 +159,54 @@
 			<h2>Spielregeln</h2>
 			<button class="icon" title="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 		</form>
-		<p>Wer Hinweise gibt, scannt den QR-Code und hält die Codekarte geheim. Nennt ein Wort und eine Zahl, zum Beispiel „Wald, drei“. Die anderen beraten sich und tippen die passenden Wörter einzeln auf dem Spielbrett an.</p>
-		<h3>Normal</h3>
-		<p>Beide Teams nutzen dieselbe Codekarte. Das Startteam sucht neun Wörter, das andere acht. Nach einem falschen Tipp oder wenn ihr aufhört, ist das andere Team dran. Wer zuerst alle eigenen Wörter aufdeckt, gewinnt. Bei Schwarz verliert das ratende Team.</p>
-		<h3>Coop</h3>
-		<p>Scannt je eine Karte für Links und Rechts. Das Brett zeigt, wer Hinweise gibt. Zusammen sucht ihr 15 grüne Wörter. Drei davon sind auf beiden Karten grün. Vorsicht, ein grünes Wort kann auf der anderen Karte schwarz sein!</p>
-		<p>Tippt auf „Zug beenden“, wenn ihr aufhört zu raten. Das geht am Brett und im Live-Spiel auch auf der Codekarte der ratenden Seite. Ein neutraler Tipp beendet den Zug automatisch. Jeder Zug kostet einen Zeitmarker, auch wenn die andere Seite schon fertig ist und ihr weiter Hinweise gebt.</p>
-		<p>Ein gelber Rand bedeutet, dass die andere Seite das Wort noch raten kann. Ohne Zeitmarker verliert ihr beim nächsten neutralen Tipp. Schwarz beendet das Spiel sofort.</p>
-		<h3>Codekarten</h3>
-		<p>Auf dem Handy seht ihr die Wörter in ihren Farben. Aufgedeckte Wörter werden durchgestrichen. Die nächste Runde erscheint automatisch.</p>
-		<p>Kommt beim Start keine Verbindung zustande, spielt ihr lokal. Die Codekarten zeigen dann nur Farben. Scannt sie für jede Runde neu.</p>
+		<section id="normalRules">
+			<h3>Normal · Team gegen Team</h3>
+			<p>Vor euch liegen 25 Wörter. Dein Team soll „Kiefer“, „Krone“ und „Stamm“ finden. Du sagst <strong>„Wald, drei“</strong>. Klingt einfach. Aber was, wenn „Blatt“ dem anderen Team gehört?</p>
+			<p>Wer zuerst alle Wörter der eigenen Farbe aufdeckt, gewinnt.</p>
+
+			<h3>Vorbereitung</h3>
+			<p>Bildet zwei Teams, Rot und Blau. In jedem Team gibt eine Person die Hinweise. Alle anderen raten.</p>
+			<p>Die beiden Hinweisgeber scannen denselben QR-Code mit ihren Handys und halten die Codekarte vor ihren Teams geheim. Sie zeigt, welche Wörter rot oder blau sind und wer anfängt. Das Startteam sucht neun Wörter, das andere acht.</p>
+
+			<h3>Hinweise geben</h3>
+			<p>Verbinde möglichst viele Wörter deiner Farbe mit <strong>einem Wort und einer Zahl</strong>. „Wald“ verbindet die Begriffe. „Drei“ verrät deinem Team, wie viele du meinst.</p>
+			<p>Es geht um die Bedeutung der Wörter. Schreibweise und Position sind tabu. Sichtbare Wörter darfst du weder ganz noch in Teilen oder abgewandelt verwenden. Liegt „Bergsteiger“ aus, sind auch „Berg“ und „steigen“ verboten.</p>
+			<p>Während dein Team rät, bleibst du still. Auch ein Nicken kann zu viel verraten.</p>
+
+			<h3>Wörter erraten</h3>
+			<p>Beratet euch und tippt auf dem gemeinsamen Spielbrett ein Wort nach dem anderen an. Ihr müsst mindestens einmal raten.</p>
+			<p><strong>Eigene Farbe.</strong> Ihr könnt aufhören oder weiterraten. Ihr habt einen Versuch mehr, als die Zahl angibt. Bei „Wald, drei“ sind das höchstens vier Versuche. Den zusätzlichen Tipp könnt ihr für einen früheren Hinweis nutzen.</p>
+			<p><strong>Gelb.</strong> Das Wort ist neutral. Euer Zug endet.</p>
+			<p><strong>Gegnerische Farbe.</strong> Das Wort zählt für das andere Team. Euer Zug endet.</p>
+			<p>Nach eurem Zug gibt das andere Team den nächsten Hinweis.</p>
+
+			<h3>Spielende</h3>
+			<p>Sind alle eure Wörter aufgedeckt, gewinnt ihr. Das gilt auch, wenn das andere Team euer letztes Wort aufdeckt. Tippt ihr auf <strong>Schwarz</strong>, habt ihr verloren.</p>
+		</section>
+		<section id="coopRules" hidden>
+			<h3>Coop · Gemeinsam spielen</h3>
+			<p>Vor euch liegen 25 Wörter. Auf deiner Codekarte sind „Kiefer“, „Krone“ und „Stamm“ grün. Du sagst <strong>„Wald, drei“</strong>. Auf der Karte deines Gegenübers ist „Kiefer“ aber schwarz. Wäre ein Tipp auf „Kiefer“ trotzdem richtig?</p>
+			<p>Ja! Weil du den Hinweis gibst, zählt deine Karte. Gemeinsam müsst ihr <strong>15 grüne Wörter</strong> finden.</p>
+
+			<h3>Vorbereitung</h3>
+			<p>Spielt zu zweit oder in zwei Gruppen. Eine Seite scannt den QR-Code „Links“, die andere „Rechts“. Haltet eure Codekarten voreinander geheim.</p>
+			<p>Auf jeder Karte sind neun Wörter grün. Drei davon sind auf beiden Karten grün. Ihr müsst sie nur einmal erraten.</p>
+
+			<h3>Hinweise geben</h3>
+			<p>Das Spielbrett zeigt, wer den Hinweis gibt. Wenn du dran bist, nennst du <strong>ein Wort und eine Zahl</strong>. Das Wort verbindet möglichst viele deiner grünen Begriffe. Die Zahl verrät der anderen Seite, wie viele du meinst.</p>
+			<p>Es geht um die Bedeutung der Wörter. Schreibweise und Position sind tabu. Sichtbare Wörter darfst du weder ganz noch in Teilen oder abgewandelt verwenden. Liegt „Bergsteiger“ aus, sind auch „Berg“ und „steigen“ verboten.</p>
+			<p>Während dein Gegenüber rät, bleibst du still. Auch ein Nicken kann zu viel verraten.</p>
+
+			<h3>Wörter erraten</h3>
+			<p>Wenn du rätst, tippst du die Wörter einzeln auf dem gemeinsamen Spielbrett an. Du musst mindestens einmal raten. Es zählt die Farbe auf der Codekarte deines Gegenübers.</p>
+			<p><strong>Grün.</strong> Nach jedem Treffer darfst du weiterraten, auch über die genannte Zahl hinaus und zu früheren Hinweisen. Willst du aufhören, tippe auf „Zug beenden“.</p>
+			<p><strong>Gelb.</strong> Der Zug endet sofort. Bleibt ein gelber Rand, darf die andere Seite das Wort später noch erraten.</p>
+			<p>Ihr startet mit neun Zeitmarkern. Jeder Zug kostet einen Marker. Danach tauscht ihr die Rollen. Sind alle grünen Wörter einer Seite gefunden, gibt nur noch die andere Seite Hinweise.</p>
+
+			<h3>Spielende</h3>
+			<p>Findet ihr alle 15 Wörter, gewinnt ihr gemeinsam. Bei <strong>Schwarz</strong> verliert ihr sofort.</p>
+			<p><strong>Keine Zeitmarker mehr?</strong> Ratet mit den bisherigen Hinweisen weiter. Neue Hinweise sind tabu. Mit „Zug beenden“ könnt ihr die Seite wechseln. Jetzt verliert ihr auch bei Gelb.</p>
+		</section>
 	</dialog>
 
 	<footer>

@@ -45,6 +45,8 @@ const resultReason = result.querySelector("p");
 const resultScores = result.querySelectorAll(".teams");
 const nextRound = document.querySelector("#nextRound");
 const rules = document.querySelector("#rules");
+const normalRules = document.querySelector("#normalRules");
+const coopRules = document.querySelector("#coopRules");
 const help = document.querySelector("#help");
 const setup = document.querySelector("#setup");
 const startLabel = setup.querySelector("button span");
@@ -275,7 +277,13 @@ function init() {
 		autoReloadOnSwUpdate: AUTO_RELOAD_ON_SW_UPDATE,
 	});
 
-	help.addEventListener("click", () => rules.showModal());
+	help.addEventListener("click", () => {
+		const coop = start.hidden && state ? state.mode === "cooperative" : coopRadio.checked;
+		normalRules.hidden = coop;
+		coopRules.hidden = !coop;
+		rules.showModal();
+		rules.scrollTop = 0;
+	});
 	menu.addEventListener("click", () => {
 		if (start.hidden) {
 			showScreen(start);
