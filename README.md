@@ -70,6 +70,26 @@ Once cached, the same code card page can display new maps offline. Open the
 links in the same browser you used to prepare each phone. If the browser clears
 its cache, you’ll need to go online again.
 
+## License and usage
+
+The [Project Source-Available License v1.0](LICENSE.txt) applies only to the
+original code and other materials Tino Sabetta created for Codenames Web.
+It grants no rights to the Codenames board game, its name, trademarks, artwork,
+rules or other game materials. Third-party materials retain their own terms.
+
+You may view, download and modify the covered materials for personal,
+educational and non-commercial purposes. Commercial use, paid hosting and
+resale require prior written permission from the copyright holder.
+
+If you publicly redistribute Codenames Web or a modified version, you must
+
+- prominently credit Codenames Web and link to the [original repository](https://github.com/Tehes/codenames)
+- visibly credit Codenames Web and Tino Sabetta with that link wherever technically and contextually appropriate
+- clearly identify any modified version as modified and unofficial
+
+You may not present your version as the original project or imply that
+Tino Sabetta endorses it.
+
 ## Disclaimer
 
 This project is developed solely for non-commercial and personal entertainment

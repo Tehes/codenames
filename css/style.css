@@ -137,6 +137,12 @@ dialog:focus {
     display: none !important;
 }
 
+.game :is(header h1, .segmented-toggle label, .card) {
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
 /*
 -------------------------------------------------------------------
 HEADER
