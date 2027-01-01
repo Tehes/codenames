@@ -654,7 +654,7 @@ dialog p, #info {
     }
 
     .brand img {
-        width: min(72%, 32dvh);
+        width: min(100%, clamp(20dvh, 125dvh - 30rem, 51dvh));
         margin: auto;
     }
 
@@ -700,7 +700,6 @@ dialog p, #info {
 }
 
 @media (max-height: 48rem) and (orientation: portrait) {
-    .brand img { width: min(68%, 29dvh); }
     #setup { gap: 1.125rem; }
     #start { gap: 1.25rem; }
     footer { padding-block: 0.625rem; }
