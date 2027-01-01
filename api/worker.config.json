@@ -1,0 +1,21 @@
+{
+    "name": "codenames",
+    "compatibilityDate": "2027-01-01",
+    "workersDev": true,
+    "previewUrls": false,
+    "env": {
+        "ROOMS": { "type": "durable-object", "worker": "codenames", "exportName": "Room" }
+    },
+    "exports": {
+        "Room": { "type": "durable-object", "storage": "sqlite" }
+    },
+    "manifest": {
+        "type": "complete",
+        "mainModule": "api/main.js",
+        "modules": {
+            "api/main.js": { "type": "esm" },
+            "js/game.js": { "type": "esm" },
+            "data/words.json": { "type": "text" }
+        }
+    }
+}
