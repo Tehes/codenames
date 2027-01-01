@@ -14,7 +14,7 @@ function getProjectSlugFromSW() {
 }
 
 const PROJECT_SLUG = getProjectSlugFromSW();
-const VERSION = "2027-01-01-v9";
+const VERSION = "2027-01-01-v10";
 const CACHE_PREFIX = `${PROJECT_SLUG}-cache-`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 

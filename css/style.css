@@ -380,6 +380,10 @@ dialog p, #info {
     margin-top: 0;
 }
 
+#rules h4 {
+    margin: 1.25rem 0 0;
+}
+
 #result {
     width: min(92vw, 26rem);
     text-align: center;
