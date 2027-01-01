@@ -2,30 +2,34 @@
 <html lang="de">
 
 <head>
-	<title>Codenames</title>
-
-	<!-- Meta Tags -->
-	<meta charset="utf-8" />
-	<meta name="description" content="Eine Umsetzung des Brettspiels Codenames" />
-	<meta name="keywords" content="Codenames, board game, Brettspiel" />
-	<meta name="author" content="Tino Sabetta" />
-
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#333">
 
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+	<title>Codenames</title>
 
-	<!-- CSS -->
-	<link rel="stylesheet" href="css/reset.css" media="screen" />
-	<link rel="stylesheet" href="css/style.css" media="screen" />
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"
-		rel="stylesheet">
+	<meta name="description"
+		content="Verbindet mit einem geschickt gewählten Wort möglichst viele gesuchte Begriffe, ohne euer Team auf die falsche Fährte zu locken – gegeneinander oder im Koop-Modus.">
+	<link rel="canonical" href="https://tehes.github.io/codenames/">
+	<meta name="author" content="Tino Sabetta">
+
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Codenames">
+	<meta property="og:description"
+		content="Verbindet mit einem geschickt gewählten Wort möglichst viele gesuchte Begriffe, ohne euer Team auf die falsche Fährte zu locken – gegeneinander oder im Koop-Modus.">
+	<meta property="og:url" content="https://tehes.github.io/codenames/">
+	<meta property="og:image" content="https://tehes.github.io/codenames/img/og.png">
+
+	<link rel="manifest" href="manifest.json">
+	<link rel="stylesheet" href="css/style.css" media="screen">
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap">
+
 	<script defer src="https://cloud.umami.is/script.js"
 		data-website-id="2392a451-203c-4d8a-a4f5-bd7d06f832af" data-domains="tehes.github.io"></script>
 </head>
 
-<body>
+<body class="game">
 	<header>
 		<div>
 			<h1>Codenames</h1>
@@ -77,8 +81,18 @@
 		<div class="card"></div>
 	</div>
 	<div id="modal" class="invisible"></div>
-	</div>
-	<script src="js/kjua.min.js"></script>
+	<footer>
+		<span>made by Tehes</span>
+		<div class="social">
+			<a href="https://github.com/Tehes" target="_blank" rel="noopener">
+				<img src="svg/github.svg" width="24" height="24" alt="GitHub">
+			</a>
+			<a href="https://www.threads.com/@tehes83" target="_blank" rel="noopener">
+				<img src="svg/threads.svg" width="24" height="24" alt="Threads">
+			</a>
+		</div>
+	</footer>
+
 	<script type="module" src="./js/app.js"></script>
 </body>
 

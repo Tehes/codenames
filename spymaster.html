@@ -2,27 +2,23 @@
 <html lang="de">
 
 <head>
-	<title>Codenames</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#eee">
 
-	<!-- Meta Tags -->
-	<meta charset="utf-8" />
-	<meta name="description" content="Eine Umsetzung des Brettspiels Codenames" />
-	<meta name="keywords" content="Codenames, board game, Brettspiel" />
-	<meta name="author" content="Tino Sabetta" />
+	<title>Codenames – Codekarte</title>
 
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description"
+		content="Die geheime Codekarte zeigt euch nach dem Scannen des QR-Codes die Farben der 25 Felder und wer die Runde beginnt.">
+	<meta name="robots" content="noindex">
+	<meta name="author" content="Tino Sabetta">
 
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-
-	<!-- CSS -->
-	<link rel="stylesheet" href="css/reset.css" media="screen" />
-	<link rel="stylesheet" href="css/spymaster.css" media="screen" />
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"
-		rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css" media="screen">
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap">
 </head>
 
-<body>
+<body class="spymaster">
 	<h1><span>"Teamfarbe"</span> beginnt</h1>
 	<div id="GameGrid">
 		<div class="card"></div>
@@ -51,7 +47,7 @@
 		<div class="card"></div>
 		<div class="card"></div>
 	</div>
-	<script src="js/spymaster.js"></script>
+	<script type="module" src="./js/spymaster.js"></script>
 </body>
 
 </html>

@@ -1,40 +1,156 @@
-* {
-    margin: 0;
-    padding: 0;
+:root {
+    color-scheme: light;
+    --bg-color: hsl(0, 0%, 93.33%);
+    --font-color: hsl(0, 0%, 0%);
+    --header-color: hsl(0, 0%, 20%);
+    --white: hsl(0, 0%, 100%);
+    --toggle-color: hsl(0, 0%, 47.84%);
+    --toggle-label-color: hsl(0, 0%, 80%);
+    --blue: hsl(205.33, 100%, 55.88%);
+    --red: hsl(0, 100%, 59.8%);
+    --neutral: hsl(40, 93.75%, 68.63%);
+    --green: hsl(84.55, 44%, 50.98%);
+    --black: hsl(0, 0%, 0%);
+    --spymaster-black: hsl(0, 0%, 19.61%);
+    --overlay-color: hsla(0, 0%, 0%, 0.2);
+    --card-shadow: 0 4px 6px hsla(0, 0%, 0%, 0.1);
+    --raised-shadow: 0 4px 10px hsla(0, 0%, 0%, 0.2);
+    --font-family: "Oswald", Arial, Helvetica, sans-serif;
+    accent-color: auto;
+}
+
+/*
+-------------------------------------------------------------------
+MEDIA QUERIES
+-------------------------------------------------------------------
+*/
+
+@media (hover: hover) {
+    footer .social a:hover:not(:active) img {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        /* The game checks for a winner on transitionend. */
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (display-mode: standalone) {
+    /* Add app-specific styles for standalone mode as needed. */
+}
+
+/*
+-------------------------------------------------------------------
+RESET
+-------------------------------------------------------------------
+*/
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+/*
+-------------------------------------------------------------------
+BASE
+-------------------------------------------------------------------
+*/
+
+html {
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+}
+
 body {
-    background-color: #eee;
-    font-family: 'Oswald', Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    -webkit-touch-callout: none;
+    margin: 0;
+    padding: 0;
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-size: 100%;
+    min-height: inherit;
+    line-height: 1;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+    line-height: 1;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    text-decoration-skip-ink: auto;
+    color: currentColor;
+}
+
+input,
+button,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+img,
+video,
+canvas,
+audio,
+iframe {
+    display: block;
+    max-width: 100%;
+}
+
+img,
+video,
+svg {
+    height: auto;
+}
+
+svg {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+dialog:focus {
+    outline: none;
 }
 
 .hidden {
     display: none !important;
 }
 
-#modal {
-    background-color: rgba(0, 0, 0, 0.2);
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    gap: 3vmin;
-    justify-content: center;
-    align-items: center;
-}
+/*
+-------------------------------------------------------------------
+HEADER
+-------------------------------------------------------------------
+*/
 
 header {
     width: 100vw;
-    background-color: #333;
+    background-color: var(--header-color);
     text-transform: uppercase;
-    color: #fff;
+    color: var(--white);
 }
 
-header>div {
+header > div {
     width: 100vmin;
     margin: 0 auto;
     display: flex;
@@ -44,6 +160,7 @@ header>div {
 
 header h1 {
     font-size: 3vmin;
+    font-weight: normal;
     margin: 1vmin 0;
     cursor: grab;
 }
@@ -55,7 +172,6 @@ header .score {
 header .teams {
     font-size: 1.8vmin;
     padding: 1vmin;
-    color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -65,22 +181,28 @@ header .teams {
     margin-left: 0.5vmin;
 }
 
+/*
+-------------------------------------------------------------------
+SEGMENTED TOGGLE
+-------------------------------------------------------------------
+*/
+
 .segmented-toggle {
     position: relative;
     display: inline-flex;
     margin: 1vmin;
     font-size: 1.8vmin;
     width: 24vmin;
-    background-color: #333;
+    background-color: var(--header-color);
     overflow: hidden;
 }
 
 #modeSwitch {
-    border: 2px solid rgb(122, 122, 122);
+    border: 2px solid var(--toggle-color);
 }
 
 #playerSwitch {
-    border: 2px solid rgb(140, 185, 75);
+    border: 2px solid var(--green);
 }
 
 .segmented-toggle input[type="radio"] {
@@ -94,7 +216,7 @@ header .teams {
     flex: 1;
     text-align: center;
     z-index: 2;
-    color: #ccc;
+    color: var(--toggle-label-color);
 }
 
 .segmented-toggle .segmented-bg {
@@ -103,119 +225,230 @@ header .teams {
     left: 0;
     width: 50%;
     height: 100%;
-    transition: 0.4s ease;
+    transition: left 0.4s ease;
     z-index: 1;
 }
 
 #modeSwitch .segmented-bg {
-    background-color: rgb(122, 122, 122);
+    background-color: var(--toggle-color);
 }
 
 #playerSwitch .segmented-bg {
-    background-color: rgb(140, 185, 75);
+    background-color: var(--green);
 }
 
-.segmented-toggle :is(#optionCoop:checked, #optionRight:checked)~.segmented-bg {
+.segmented-toggle :is(#optionCoop:checked, #optionRight:checked) ~ .segmented-bg {
     left: 50%;
-}
-
-.segmented-toggle :is(#optionNormal:checked, #optionLeft:checked)~.segmented-bg {
-    left: 0;
 }
 
 .segmented-toggle :is(#optionCoop:checked ~ .coop-label,
     #optionNormal:checked ~ .normal-label,
     #optionLeft:checked ~ .left-label,
     #optionRight:checked ~ .right-label) {
-    color: #fff;
+    color: var(--white);
 }
 
+/*
+-------------------------------------------------------------------
+GAME GRID
+-------------------------------------------------------------------
+*/
+
 #GameGrid {
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.game #GameGrid {
     max-width: 100vmin;
     max-height: 100vmin;
     margin: 0 auto;
     padding: 20px;
-    display: grid;
-    grid-template-rows: repeat(5, 1fr);
-    grid-template-columns: repeat(5, 1fr);
-    grid-gap: 2vmin;
+    gap: 2vmin;
     position: relative;
 }
 
+/*
+-------------------------------------------------------------------
+CARDS
+-------------------------------------------------------------------
+*/
+
 .card {
+    background-color: var(--white);
+}
+
+.game .card {
     border-radius: 10%;
-    background-color: #fff;
-    border-color: rgb(250, 200, 100);
+    border-color: var(--neutral);
     text-align: center;
     font-weight: bold;
     font-size: 3vmin;
-    color: #333;
+    color: var(--header-color);
     text-transform: uppercase;
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 15vmin;
     height: 15vmin;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--card-shadow);
     transition: background-color 0.5s, border 0.5s;
     cursor: grab;
 }
 
-.card:active {
+.game .card:active {
     cursor: grabbing;
 }
 
-.card:hover:not(:where(.blue, .red, .neutral, .black)) {
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+.game .card:hover:not(:where(.blue, .red, .neutral, .black)) {
+    box-shadow: var(--raised-shadow);
+}
+
+.game .card:is(.blue, .red, .black, .green) {
+    color: var(--white);
 }
 
 .blue {
-    background-color: rgb(30, 160, 255);
-    color: #FFF;
+    background-color: var(--blue);
 }
 
 .red {
-    background-color: rgb(255, 50, 50);
-    color: #FFF;
+    background-color: var(--red);
 }
 
 .neutral {
-    background-color: rgb(250, 200, 100);
-    color: #333;
+    background-color: var(--neutral);
 }
 
 .neutral-border {
-    border: 4px solid rgb(250, 200, 100);
+    border: 4px solid var(--neutral);
 }
 
 .black {
-    background-color: rgb(0, 0, 0);
-    color: #FFF;
+    background-color: var(--black);
 }
 
 .green {
-    background-color: rgb(140, 185, 75);
-    color: #FFF;
+    background-color: var(--green);
 }
 
-.qrcode {
-    box-sizing: border-box;
+/*
+-------------------------------------------------------------------
+QR CODE
+-------------------------------------------------------------------
+*/
+
+#modal {
+    background-color: var(--overlay-color);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100vw;
+    height: 100vh;
     display: flex;
-    width: 80vmin;
-    max-width: 400px;
-    padding: 3vmin;
-    z-index: 20;
+    gap: 3vmin;
     justify-content: center;
     align-items: center;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-.qrcode svg {
-    width: 100% !important;
-    height: auto !important;
 }
 
 #modal.invisible {
     display: none;
+}
+
+.qrcode {
+    display: flex;
+    width: 80vmin;
+    max-width: 400px;
+    min-width: 0;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--raised-shadow);
+}
+
+.qrcode svg {
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+}
+
+/*
+-------------------------------------------------------------------
+FOOTER
+-------------------------------------------------------------------
+*/
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100vmin;
+    margin: 0 auto;
+    padding: 0 20px 0.375rem;
+    font-size: 0.875rem;
+}
+
+#modal:not(.invisible) + footer {
+    display: none;
+}
+
+footer span {
+    opacity: 0.65;
+}
+
+footer .social {
+    display: flex;
+    gap: 0.5rem;
+}
+
+footer .social a {
+    padding: 0.25rem;
+}
+
+footer .social img {
+    opacity: 0.8;
+}
+
+footer .social a:active img {
+    opacity: 0.65;
+    transform: translateY(1px);
+}
+
+/*
+-------------------------------------------------------------------
+SPYMASTER
+-------------------------------------------------------------------
+*/
+
+.spymaster {
+    padding-top: 2vmin;
+}
+
+.spymaster h1 {
+    margin: 0;
+    width: 100vw;
+    font-size: 6vmin;
+    font-weight: bold;
+    text-align: center;
+}
+
+.spymaster #GameGrid {
+    background-color: var(--black);
+    width: 100vmin;
+    height: 100vmin;
+    margin: 4vmin auto;
+    gap: 4px;
+    padding: 4px;
+}
+
+.spymaster .card {
+    border-radius: 10px;
+}
+
+.spymaster .black {
+    background-color: var(--spymaster-black);
+    border: 2px solid var(--header-color);
 }

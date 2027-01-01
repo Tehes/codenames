@@ -1,0 +1,28 @@
+{
+    "short_name": "Codenames",
+    "name": "Codenames",
+    "description": "Verbindet mit einem geschickt gewählten Wort möglichst viele gesuchte Begriffe, ohne euer Team auf die falsche Fährte zu locken – gegeneinander oder im Koop-Modus.",
+    "icons": [
+        {
+            "src": "icons/app-icon.svg",
+            "type": "image/svg+xml",
+            "sizes": "any",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/192x192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "icons/512x512.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any maskable"
+        }
+    ],
+    "start_url": "./",
+    "background_color": "#eee",
+    "display": "standalone",
+    "theme_color": "#333"
+}

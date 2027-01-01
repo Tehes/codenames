@@ -1,40 +1,74 @@
 # Codenames Web
 
-A browser-based implementation of the popular board game **Codenames**. This
-project is completely playable online at
-[https://tehes.github.io/codenames/](https://tehes.github.io/codenames/) and
-requires no installation.
+[Play Codenames in your browser](https://tehes.github.io/codenames/)
 
-## Overview
+Play in German around one shared screen. Split into two teams or work together
+to find 15 agents. Everyone sees the same 5 × 5 grid of words.
+The players giving clues scan a QR code to see a secret color map on their phones.
 
-In the original **Codenames** game, two teams compete to uncover their secret
-agents based on clues given by the spymasters. The spymasters know the secret
-layout via a code card. In this web implementation:
+Imagine **Krone**, **Kiefer** and **Stamm** are all yours. The clue *Wald – 3*
+might lead your team to all three. But what if **Blatt** belongs to the other team?
 
-- **Game View:**
-  - Players see a 5x5 grid of cards, each assigned a word from an external word
-    list and a color (blue, red, neutral, or black) that represents its role.
-  - Clicking on a card serves as giving a tip, revealing its color, and updating
-    the team’s score.
+## How to play
 
-- **Spymaster View (Code Card):**
-  - A unique QR code is generated for each game layout.
-  - The QR code encodes the board’s color distribution (the code card).
-  - Spymasters scan this QR code with their mobile devices to view the secret
-    layout on a dedicated spymaster interface.
+Give your clue out loud using one word and the number of cards it connects.
+The guessers discuss the clue and tap a word on the shared board to reveal its
+color. The board keeps score and the phones show who starts.
 
-- **Responsive Design:**\
-  Both the game board and the QR code container are responsive. For example, the
-  QR code container uses flexible viewport units (vmin) with a maximum width of
-  400px.
+### Normal · Two teams
 
-- **Gameplay:**
-  - The game initializes a randomized board with controlled color clustering
-    using a BFS algorithm.
-  - The gameplay and scoring work similarly to the original board game.
-  - A clue is given by clicking on a card, and the game ends when win conditions
-    are met (e.g., the assassin is revealed or a team uncovers all its cards).
-  - Clicking the header resets the game and generates a new board and QR code.
+Both spymasters scan the same QR code. Once they have the code card on their
+phones, tap the QR code on the shared screen to reveal the words.
+
+The starting team has nine agents to find and the other team has eight.
+Find all your agents first to win. A wrong guess can uncover an opponent’s
+agent, and revealing the black assassin ends the game.
+
+### Coop · One shared goal
+
+Each side scans its own QR code and keeps its map hidden from the other side.
+Both maps show nine green agents. Exactly three positions overlap, so together
+you need to find **15 different agents**. A word that is safe on one map can
+be the assassin on the other.
+
+Use **Links** (left) and **Rechts** (right) to select the map of the player
+giving the clue. You start with nine time tokens. Switching sides costs a token,
+and a neutral guess switches sides automatically. Once you run out of tokens,
+another neutral guess ends the game.
+
+Tap the **Codenames** title to deal a new board. Switching modes or reloading
+the board also starts a fresh round. Scan the new codes each time.
+
+## How it works
+
+The [game](js/app.js) draws 25 cards from a [list of 300 German words](data/words.json).
+When you start another round on the same page, the previous 25 words sit out
+for one round.
+
+To keep agents from bunching up, the game checks each random color map with
+a breadth-first search. It counts matching neighbors in all eight directions,
+including diagonals, and reshuffles if more than four cards of any one color
+form a connected group.
+
+The built-in [QR code generator](js/qr.js) renders an SVG directly in the
+browser. Each code contains a link with one digit per square and the starting
+side. The [code card](js/spymaster.js) reconstructs the map from that link,
+so the phones never need to pair with the shared screen. Guesses and scores
+stay on the board.
+
+## Home screen and offline play
+
+You can play without installing anything. If your browser offers **Install**
+or **Add to Home Screen**, you can also launch the board from there.
+
+Before playing offline, open the board on the shared device and scan a code
+on each phone while online. On the first visit, let each page load fully,
+then reload it once while still connected. The [service worker](service-worker.js)
+caches pages as you visit them, so each device needs its own copy.
+
+Once cached, the same code card page can display new maps offline. Open the
+links in the same browser you used to prepare each phone. If the browser clears
+its cache, you’ll need to go online again.
 
 ## Disclaimer
 
