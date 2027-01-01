@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 302" width="560" height="302">
+    <defs>
+        <rect id="card" x="-35" y="-21" width="70" height="42" rx="7"/>
+        <g id="row">
+            <use xlink:href="#card" x="-234"/>
+            <use xlink:href="#card" x="-156"/>
+            <use xlink:href="#card" x="-78"/>
+            <use xlink:href="#card"/>
+            <use xlink:href="#card" x="78"/>
+            <use xlink:href="#card" x="156"/>
+            <use xlink:href="#card" x="234"/>
+        </g>
+        <radialGradient id="fade">
+            <stop offset="0" stop-color="white"/>
+            <stop offset=".3" stop-color="white" stop-opacity=".96"/>
+            <stop offset=".55" stop-color="white" stop-opacity=".7"/>
+            <stop offset=".8" stop-color="white" stop-opacity=".24"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="vignette" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="302">
+            <rect width="560" height="302" fill="url(#fade)"/>
+        </mask>
+        <g id="tile" stroke="#22212c" stroke-width="3">
+            <use xlink:href="#card" y="2.5" fill="#22212c"/>
+            <use xlink:href="#card"/>
+        </g>
+    </defs>
+    <g mask="url(#vignette)" fill="none" stroke="#918e98" stroke-opacity=".64" stroke-width="1.8">
+        <g transform="translate(280 151)">
+            <use xlink:href="#row" y="-156"/>
+            <use xlink:href="#row" y="-104"/>
+            <use xlink:href="#row" y="-52"/>
+            <use xlink:href="#row"/>
+            <use xlink:href="#row" y="52"/>
+            <use xlink:href="#row" y="104"/>
+            <use xlink:href="#row" y="156"/>
+        </g>
+    </g>
+    <use xlink:href="#tile" x="280" y="99" fill="#ffcf4f"/>
+    <use xlink:href="#tile" x="202" y="151" fill="#68afff"/>
+    <use xlink:href="#tile" x="358" y="203" fill="#ff766b"/>
+</svg>
