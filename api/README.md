@@ -1,24 +1,30 @@
 # Codenames live rooms
 
-GitHub Pages serves the board and both kinds of code card. Only Live opens a
-WebSocket. The browser and Worker share `js/game.js` and `data/words.json`.
-Local games need neither a room nor a connection to Cloudflare.
+GitHub Pages serves the board and both kinds of code card. The browser and
+Worker share `js/game.js` and `data/words.json`. New games start locally if
+the browser is offline or room creation fails or times out after five seconds.
+The next deal tries to connect again. A live room reconnects on interruption
+without triggering a local deal.
 
 ## Rooms
 
 The Worker accepts the GitHub Pages origin and local development on port 5500.
 Each room is a SQLite-backed Durable Object. The host opens `/new` and sends
 `{"type":"create","mode":"competitive"}` or uses `cooperative`. The response
-contains a board session and separate read-only invitations. The room code
+contains a board session and separate invitations for the phones. The room code
 alone grants no access. Each phone QR code carries a private invitation in its
 fragment. Treat those codes as secret, including when reopening them on the board.
 
 To reconnect, open `/<code>` and send `{"type":"join","token":"…"}`. The browser
 retains the session in the current history entry. Reopening the application in
-a new tab starts locally. Only the board can send `reveal` (index 0–24), `switch`,
-`deal` (mode) or `end`, each with the latest revision. Every accepted move
+a new tab shows the start screen. Only the board can send `reveal` (index 0–24),
+`deal` (mode) or `end`. The board and the guessing phone in Coop can send
+`switch` to end the turn. Phone updates include `canEndTurn`. The Worker
+checks the phone's invitation against the current turn on every action.
+Stale revisions return the latest state without spending a token. Every accepted move
 publishes a fresh view for each role. Switching modes rotates invitations.
-Closing a tab retains the room. Returning to local play while connected ends it.
+Closing a tab retains the room. During reconnection, **Zum Start** cancels
+retries and clears the board session in that tab.
 Rooms expire after six hours without a game action.
 
 ## Local verification

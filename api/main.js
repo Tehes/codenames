@@ -43,6 +43,12 @@ function startRound(room, mode) {
 	room.game = deal(mode, wordList, room.game?.words);
 }
 
+function canEndTurn(room, token) {
+	const { mode, active, result } = room.game;
+	const guessingSide = active === "left" ? "right" : "left";
+	return mode === "cooperative" && !result && room.invites[guessingSide] === token;
+}
+
 function sendState(socket, room) {
 	const { token } = socket.deserializeAttachment();
 	const board = token === room.host;
@@ -55,6 +61,8 @@ function sendState(socket, room) {
 	if (board) {
 		data.session = { code: room.code, token };
 		data.invites = room.invites;
+	} else {
+		data.canEndTurn = canEndTurn(room, token);
 	}
 	socket.send(JSON.stringify(data));
 }
@@ -109,11 +117,11 @@ export class Room extends DurableObject {
 			socket.serializeAttachment({ token: action.token });
 			sendState(socket, room);
 			return;
-		} else if (seat.token !== room.host) {
-			socket.close(4000, "Nur das Spielbrett darf spielen.");
-			return;
 		} else if (action.revision !== room.revision) {
 			sendState(socket, room);
+			return;
+		} else if (seat.token !== room.host && !(action.type === "switch" && canEndTurn(room, seat.token))) {
+			socket.close(4000, "Diese Aktion ist für deine Codekarte nicht verfügbar.");
 			return;
 		} else if (action.type === "end") {
 			await this.end();

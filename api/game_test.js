@@ -42,6 +42,11 @@ Deno.test("Coop counts shared targets once and wins with 15 distinct agents", ()
 			assert(!game.result, "Early win");
 			play(game, { type: "switch" });
 			assert(game.active !== first && game.tokens === 8, "Switch");
+			play(game, { type: "switch" });
+			assert(game.active !== first && game.tokens === 7, "Ending a turn must skip the completed side");
+			const index = game.maps[game.active].findIndex((color, i) => color === "neutral" && !game.revealed[i]);
+			reveal(game, index);
+			assert(game.active !== first && game.tokens === 6, "A neutral guess must also skip the completed side");
 		}
 	}
 	assert(game.revealed.filter((c) => c === "green").length === 15 && game.result === "Ihr habt gewonnen!", "Win");

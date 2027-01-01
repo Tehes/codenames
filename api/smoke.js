@@ -57,6 +57,7 @@ async function testRoom() {
 	const other = join(first.invites.both);
 	const spy = await phone.next();
 	assert(!spy.session && !spy.invites && !spy.state.maps, "Phone received credentials or maps");
+	assert(!spy.canEndTurn, "Competitive phone can end turns");
 	assert(JSON.stringify(spy) === JSON.stringify(await other.next()), "Different competitive maps");
 	const index = spy.state.colors.indexOf("blue");
 	const action = { type: "reveal", index, revision: first.revision };
@@ -77,15 +78,39 @@ async function testRoom() {
 	const coop = await resume.next();
 	assert((await phone.next()).closed === 4000, "Old link still connected");
 	assert((await join(first.invites.both).next()).closed === 4000, "Old link still usable");
-	const left = await join(coop.invites.left).next();
-	const right = await join(coop.invites.right).next();
+	const phones = { left: join(coop.invites.left), right: join(coop.invites.right) };
+	const left = await phones.left.next();
+	const right = await phones.right.next();
 	assert(left.role === "left" && right.role === "right" && !left.invites && !right.invites, "Wrong roles");
 	assert(left.state.colors.filter((c, i) => c === "green" && right.state.colors[i] === c).length === 3, "Overlap");
 	const side = coop.state.active === "left" ? left : right;
+	const guesser = side === left ? right : left;
+	assert(!side.canEndTurn && guesser.canEndTurn, "Wrong initial permissions");
+	for (const type of ["reveal", "deal", "end", "switch"]) {
+		const denied = join(coop.invites[type === "switch" ? side.role : guesser.role]);
+		await denied.next();
+		denied.send({ type, index: 0, mode: "competitive", revision: coop.revision });
+		assert((await denied.next()).closed === 4000, `Unauthorized phone action: ${type}`);
+	}
 	resume.send({ type: "reveal", index: side.state.colors.indexOf("neutral"), revision: coop.revision });
 	const miss = await resume.next();
 	assert(miss.state.active !== side.role && miss.state.tokens === 8, "Coop turn");
-	resume.send({ type: "end", revision: miss.revision });
+	assert((await phones[side.role].next()).canEndTurn && !(await phones[guesser.role].next()).canEndTurn, "Miss");
+	const endTurn = { type: "switch", revision: miss.revision };
+	phones[side.role].send(endTurn);
+	const switched = await resume.next();
+	assert(switched.state.active === side.role && switched.state.tokens === 7, "Phone failed to end turn");
+	const giver = await phones[side.role].next();
+	const guessing = await phones[guesser.role].next();
+	assert(!giver.canEndTurn && guessing.canEndTurn && guessing.state.tokens === 7, "Phone permissions after switch");
+	phones[side.role].send(endTurn);
+	resume.send(endTurn);
+	assert((await phones[side.role].next()).revision === switched.revision, "Stale phone switch");
+	assert((await resume.next()).revision === switched.revision, "Duplicate board switch");
+	resume.send({ type: "reveal", index: side.state.colors.indexOf("black"), revision: switched.revision });
+	const finished = await resume.next();
+	assert(finished.state.result && !(await phones[guesser.role].next()).canEndTurn, "Turn allowed after game over");
+	resume.send({ type: "end", revision: finished.revision });
 	assert((await resume.next()).closed === 4000 && (await join(token).next()).closed === 4000, "Room still open");
 	console.log("Room smoke test passed");
 }
