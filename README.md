@@ -15,6 +15,21 @@ Give your clue out loud using one word and the number of cards it connects.
 The guessers discuss the clue and tap a word on the shared board to reveal its
 color. The board keeps score and the phones show who starts.
 
+### Local or live
+
+Choose **Lokal** for a simple color map that works offline once cached.
+Scan again after each new deal. Reloading the board starts a fresh round.
+
+Choose **Live** before scanning to see the words on each phone in their
+secret colors. Revealed words are crossed out automatically. In Coop, a
+neutral guess crosses out the word for one side and leaves it marked for
+the other. Only the shared board can reveal words.
+
+Tap **Codenames** to deal again. Connected phones follow along without
+another scan. Reloading the same tab restores a live game. Use **Live · QR-Codes**
+to reconnect a phone or return to local play. Changing between Normal and
+Coop starts a new round and requires a fresh scan.
+
 ### Normal · Two teams
 
 Both spymasters scan the same QR code. Once they have the code card on their
@@ -36,25 +51,25 @@ giving the clue. You start with nine time tokens. Switching sides costs a token,
 and a neutral guess switches sides automatically. Once you run out of tokens,
 another neutral guess ends the game.
 
-Tap the **Codenames** title to deal a new board. Switching modes or reloading
-the board also starts a fresh round. Scan the new codes each time.
-
 ## How it works
 
-The [game](js/app.js) draws 25 cards from a [list of 300 German words](data/words.json).
+The [game](js/game.js) draws 25 cards from a [list of 300 German words](data/words.json).
 When you start another round on the same page, the previous 25 words sit out
 for one round.
 
-To keep agents from bunching up, the game checks each random color map with
-a breadth-first search. It counts matching neighbors in all eight directions,
-including diagonals, and reshuffles if more than four cards of any one color
-form a connected group.
+To keep agents from bunching up, the game places cards in random positions.
+A breadth-first search checks all eight directions, including diagonals,
+before accepting a placement. No connected group of one color exceeds four
+cards.
 
 The built-in [QR code generator](js/qr.js) renders an SVG directly in the
-browser. Each code contains a link with one digit per square and the starting
-side. The [code card](js/spymaster.js) reconstructs the map from that link,
-so the phones never need to pair with the shared screen. Guesses and scores
-stay on the board.
+browser. In local play the link encodes one digit per square and the starting
+side. The [code card](js/spymaster.js) reconstructs the map from the link.
+
+In Live, the QR code carries a private invitation. A [Cloudflare Worker](api/main.js)
+runs the same game logic in a Durable Object for each room. It sends a separate
+view to each device over WebSockets. The board receives the public moves and
+each phone receives its own key. Rooms expire after six hours without a move.
 
 ## Home screen and offline play
 

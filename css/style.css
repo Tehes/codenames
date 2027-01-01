@@ -37,7 +37,6 @@ MEDIA QUERIES
     *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        /* The game checks for a winner on transitionend. */
         transition-duration: 0.01ms !important;
     }
 }
@@ -150,14 +149,14 @@ HEADER
 */
 
 header {
-    width: 100vw;
+    width: 100%;
     background-color: var(--header-color);
     text-transform: uppercase;
     color: var(--white);
 }
 
 header > div {
-    width: 100vmin;
+    max-width: 100vmin;
     margin: 0 auto;
     display: flex;
     align-items: stretch;
@@ -346,39 +345,95 @@ QR CODE
 
 #modal {
     background-color: var(--overlay-color);
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: fixed;
+    inset: 0;
     z-index: 10;
-    width: 100vw;
-    height: 100vh;
     display: flex;
-    gap: 3vmin;
-    justify-content: center;
-    align-items: center;
+    padding: 1rem;
+    overflow: auto;
 }
 
 #modal.invisible {
     display: none;
 }
 
-.qrcode {
-    display: flex;
-    width: 80vmin;
-    max-width: 400px;
-    min-width: 0;
-    z-index: 20;
-    justify-content: center;
-    align-items: center;
+#modal .panel {
+    margin: auto;
+    max-width: 100%;
+    padding: 1rem;
+    text-align: center;
     background-color: var(--white);
     border-radius: 10px;
     box-shadow: var(--raised-shadow);
 }
 
+.game button {
+    background: var(--header-color);
+    color: var(--white);
+    border: 0;
+    border-radius: 6px;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+}
+
+.connection {
+    display: flex;
+    background: var(--bg-color);
+    border-radius: 6px;
+}
+
+.connection button {
+    flex: 1;
+    background: transparent;
+    color: var(--header-color);
+}
+
+.connection button:disabled {
+    background: var(--header-color);
+    color: var(--white);
+    cursor: default;
+}
+
+#info {
+    margin: 0.875rem 0 0;
+    line-height: 1.3;
+}
+
+#codes {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.625rem;
+}
+
+.qrcode {
+    width: min(25rem, 60vmin);
+    min-width: 0;
+    cursor: pointer;
+}
+
 .qrcode svg {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: inherit;
+}
+
+#showCodes {
+    padding: 0.5rem 0.75rem;
+}
+
+#showBoard {
+    width: 100%;
+}
+
+@media (orientation: portrait) and (max-width: 35rem) {
+    #codes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .qrcode {
+        width: min(78vw, 36dvh);
+    }
 }
 
 /*
@@ -457,4 +512,42 @@ SPYMASTER
 .spymaster .black {
     background-color: var(--spymaster-black);
     border: 2px solid var(--header-color);
+}
+
+.spymaster #status {
+    text-align: center;
+    margin: 0.75rem;
+    line-height: 1.2;
+}
+
+.spymaster.live #GameGrid {
+    width: min(100vw, 130dvh);
+    height: min(115vw, 77dvh);
+    margin: 0 auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.spymaster.live .card {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.25;
+    font-size: clamp(0.75rem, 3.5vmin, 1.5rem);
+    padding: 0.125rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+}
+
+.spymaster.live .black {
+    color: var(--white);
+}
+
+.spymaster .done {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.spymaster .marked {
+    box-shadow: inset 0 0 0 3px var(--neutral), inset 0 0 0 5px var(--header-color);
 }
