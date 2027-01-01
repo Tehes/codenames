@@ -531,6 +531,7 @@ SPYMASTER
     display: grid;
     place-items: center;
     text-align: center;
+    text-transform: uppercase;
     font-weight: 500;
     line-height: 1.25;
     font-size: clamp(0.75rem, 3.5vmin, 1.5rem);
