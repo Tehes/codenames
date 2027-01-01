@@ -189,8 +189,8 @@ function showPanel() {
 			box.textContent = side === "left" ? "Links" : "Rechts";
 		}
 		const url = room
-			? new URL(`./spymaster.html#${history.state.board.code}.${value}`, location.href).href
-			: `https://tehes.github.io/codenames/spymaster.html?color=${
+			? new URL(`./codekarte.html#${history.state.board.code}.${value}`, location.href).href
+			: `https://tehes.github.io/codenames/codekarte.html?color=${
 				value.map((color) => colorCodes[color]).join("")
 			}&player=${state.starter}`;
 		box.appendChild(createQRCode(url));
