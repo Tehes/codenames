@@ -25,9 +25,9 @@ the other. Only the shared board can reveal words.
 
 Tap **Neue Runde** to deal again. Connected phones follow along without
 another scan. Reloading the same tab restores a live game. Tap **QR-Codes**
-to reconnect a phone. Choose **Menü** to change the setup or **Zurück** to
-return to the current game. Switching between Normal and Coop starts a new
-round and requires a fresh scan.
+to reconnect a phone. **Menü** ends the game for everyone and returns the
+board to the start screen. Reloading there keeps you on the start screen.
+Starting a new game requires a fresh scan.
 
 If the board cannot connect at the start, it deals locally. Each phone shows
 only the colors. Scan again after each local deal. If a live game loses its

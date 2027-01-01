@@ -9,12 +9,25 @@ export function connectRoom({ session, mode, onState, onStatus, onEnd }) {
 	let attempts = 0;
 	let revision;
 
-	function disconnect() {
+	function disconnect({ end = false } = {}) {
 		document.removeEventListener("visibilitychange", checkConnection);
 		clearInterval(heartbeat);
 		heartbeat = null;
 		clearTimeout(deadline);
 		clearTimeout(reconnect);
+		if (end && socket?.readyState === WebSocket.OPEN) {
+			// A move in flight can make the first end request stale.
+			socket.onmessage = ({ data }) => {
+				if (data !== "pong") {
+					revision = JSON.parse(data).revision;
+					send({ type: "end" });
+				}
+			};
+			socket.onclose = () => disconnect();
+			deadline = setTimeout(disconnect, 5000);
+			send({ type: "end" });
+			return;
+		}
 		if (socket) {
 			socket.onopen = socket.onmessage = socket.onclose = null;
 			socket.close();

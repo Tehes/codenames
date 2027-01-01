@@ -36,7 +36,6 @@ DOM references
 const start = document.querySelector("#start");
 const board = document.querySelector("#board");
 const menu = document.querySelector("#menu");
-const menuLabel = menu.querySelector("span");
 const actions = document.querySelector("#actions");
 const resetButton = document.querySelector("#reset");
 const result = document.querySelector("#result");
@@ -49,7 +48,6 @@ const normalRules = document.querySelector("#normalRules");
 const coopRules = document.querySelector("#coopRules");
 const help = document.querySelector("#help");
 const setup = document.querySelector("#setup");
-const startLabel = setup.querySelector("button span");
 const gameGrid = document.querySelector("#GameGrid");
 const cards = [...gameGrid.querySelectorAll(".card")];
 const normalRadio = document.querySelector("#optionNormal");
@@ -152,13 +150,7 @@ function showScreen(screen) {
 	board.hidden = screen !== board;
 	modal.hidden = screen !== modal;
 	actions.hidden = board.hidden;
-	menu.hidden = waiting || (!state && screen === start);
-	menuLabel.textContent = screen === start ? "Zurück" : "Menü";
-	if (screen === start) {
-		startLabel.textContent = state ? "Neue Runde starten" : "Spiel starten";
-		coopRadio.checked = state?.mode === "cooperative";
-		normalRadio.checked = !coopRadio.checked;
-	}
+	menu.hidden = waiting || screen === start;
 	codes.replaceChildren();
 }
 
@@ -267,6 +259,19 @@ function act(action) {
 	}
 }
 
+function returnToStart() {
+	room?.disconnect({ end: !waiting });
+	history.replaceState(null, "");
+	room = null;
+	invites = null;
+	game = null;
+	state = null;
+	waiting = false;
+	showInvites = false;
+	solving = false;
+	showScreen(start);
+}
+
 function reset() {
 	act({ type: "deal", mode: state.mode });
 }
@@ -284,15 +289,7 @@ function init() {
 		rules.showModal();
 		rules.scrollTop = 0;
 	});
-	menu.addEventListener("click", () => {
-		if (start.hidden) {
-			showScreen(start);
-		} else if (showInvites) {
-			showPanel();
-		} else {
-			closePanel();
-		}
-	});
+	menu.addEventListener("click", returnToStart);
 	setup.addEventListener("submit", (event) => {
 		event.preventDefault();
 		act({ type: "deal", mode: coopRadio.checked ? "cooperative" : "competitive" });
@@ -321,16 +318,7 @@ function init() {
 	});
 	showBoard.addEventListener("click", closePanel);
 	showCodes.addEventListener("click", () => showPanel());
-	backToStart.addEventListener("click", () => {
-		room.disconnect();
-		history.replaceState(null, "");
-		room = null;
-		invites = null;
-		state = null;
-		waiting = false;
-		showInvites = false;
-		showScreen(start);
-	});
+	backToStart.addEventListener("click", returnToStart);
 
 	if (history.state?.board) {
 		startLive("competitive", history.state.board);
