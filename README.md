@@ -130,7 +130,6 @@ future codes.
 ## Credits
 
 - Inspired by the board games Codenames and Codenames Duet.
-- Original [SVG card grid](svg/card-grid.svg) created for Codenames Web.
 - [Oswald](https://fonts.google.com/specimen/Oswald) by the Oswald Project Authors
   ([SIL Open Font License](https://github.com/google/fonts/blob/main/ofl/oswald/OFL.txt)).
 
