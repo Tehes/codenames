@@ -1,96 +1,139 @@
 # Codenames Web
 
-[Play Codenames in your browser](https://tehes.github.io/codenames/)
+| Home | Shared board | Secret code card |
+| :---: | :---: | :---: |
+| ![Choose a mode] | ![The 25 words everyone sees] | ![The same words in their hidden colors] |
 
-Play in German around one shared screen. Split into two teams or work together
-to find 15 green words. Everyone sees the same 5 × 5 grid of words.
-The players giving clues scan a QR code to see a secret color map on their phones.
+[Choose a mode]: img/home.png
+[The 25 words everyone sees]: img/board.png
+[The same words in their hidden colors]: img/key.png
 
-Imagine **Krone**, **Kiefer** and **Stamm** are all yours. The clue *Wald – 3*
-might lead your team to all three. But what if **Blatt** belongs to the other team?
+Look at the blue words on the code card. How would you get your team to pick
+**Kiefer** (pine), **Krone** (crown) and **Stamm** (trunk) with a single clue?
+**Blatt** (leaf) is yellow. If your team picks it, your turn ends.
+
+[Play Codenames in your browser](https://tehes.github.io/codenames/) with two competing
+teams or as one group. The interface and all 300 words are in German.
 
 ## How to play
 
-Give your clue out loud using one word and the number of cards it connects.
-The guessers discuss the clue and tap a word on the shared board to reveal its
-color. The board keeps score and the phones show who starts.
+Gather around one shared screen with two phones. Choose **Normal** or **Coop**
+and tap **Spiel starten**. Each clue giver scans a QR code to see a secret color
+map on their phone. Tap **Spielbrett anzeigen** on the shared screen. Everyone
+sees the same 25 words, but the colors stay hidden until someone guesses.
 
-### Starting a game
+1. **Give a clue.** Pick one or more words of your color. Say a single word that
+   links them, followed by the number of words you mean.
+2. **Make a guess.** Discuss the clue and tap one word at a time on the shared
+   board. Make at least one guess. The clue giver stays silent.
+3. **Check the color.** Any word of your color is a hit. You can stop or guess
+   again. Yellow ends your turn. If you pick black, you lose immediately.
 
-Choose **Normal** or **Coop** and tap **Spiel starten**. The board connects
-automatically. Scan the QR code to see the words on each phone in their
-secret colors. Revealed words are crossed out automatically. In Coop, a
-neutral guess crosses out the word for one side and leaves it marked for
-the other. Only the shared board can reveal words.
+### Example
 
-Tap **Neue Runde** to deal again. Connected phones follow along without
-another scan. Reloading the same tab restores a live game. Tap **QR-Codes**
-to reconnect a phone. **Menü** ends the game for everyone and returns the
-board to the start screen. Reloading there keeps you on the start screen.
-Starting a new game requires a fresh scan.
+To connect **Kiefer**, **Krone** and **Stamm**, you say **“Wald, drei”**
+(forest, three).
+Your teammates tap **Kiefer**. It turns blue, so they try **Blatt** next.
+It fits the clue, but it turns yellow. Your turn ends with **Krone** and **Stamm**
+still to find.
 
-If the board cannot connect at the start, it deals locally. Each phone shows
-only the colors. Scan again after each local deal. If a live game loses its
-connection, it reconnects to the same room and keeps your progress.
+### What counts as a clue?
 
-Both the shared board and the phones follow the device’s light or dark color
-scheme automatically.
+Your clue must relate to the meaning of the words. You can’t use *K* to point to
+**Kiefer** and **Krone** just because they start with the same letter, or *oben*
+(top) to point to the first row. Visible words, their parts and variations are off
+limits. While **Bergsteiger** (mountaineer) is on the board, you can’t say *Berg* (mountain).
+
+## Game modes
+
+Tap **Spielregeln** for the full German rules. The section for your mode opens
+automatically. **Neue Runde** deals fresh words. **Menü** ends the game for everyone.
 
 ### Normal · Two teams
 
-The clue givers on both teams scan the same QR code. Once they have the code card on their
-phones, tap the QR code on the shared screen to reveal the words.
+Red and Blue take turns. The two clue givers, one per team, scan the same QR code.
+The phones show which team starts. That team needs nine words, the other eight.
+If you reveal an opponent’s word, it counts for them and your turn ends. The
+first team to uncover all its words wins.
 
-The starting team has nine words to find and the other team has eight.
-Find all your words first to win. A wrong guess can uncover an opponent’s
-word, and revealing the black card ends the game.
+You get **one extra guess** beyond the number in the clue. Suppose Blue’s
+next clue is *Fahrplan, zwei* (timetable, two). After finding **Zug** (train)
+and **Uhr** (clock), Blue can use its third guess to revisit *Wald* and try **Krone**.
 
 ### Coop · One shared goal
 
-Each side scans its own QR code and keeps its map hidden from the other side.
-Both maps show nine green words. Exactly three positions overlap, so together
-you need to find **15 different words**. A word that is safe on one map can
-be black on the other.
+Play as a pair or split into two groups. Each side scans its own QR code, **Links**
+(left) or **Rechts** (right). Each card has nine green words. Three appear in
+green on both cards, so together you need to find **15 different words**.
 
-The board shows who gives clues. Tap **Zug beenden** on the board to end
-your turn. In live games, the guessing side can also end the turn from
-their phone. A neutral guess ends it automatically. Each turn uses one of your nine time
-tokens, even if the other side has finished and you keep giving clues.
-Once you run out of tokens, another neutral guess ends the game.
+Take turns giving clues. Only the clue giver’s colors count. A word can be black
+on your own card and still be the right guess on your partner’s. Keep guessing
+as long as you find green words, or tap **Zug beenden** to stop.
 
-## How it works
+You have nine time tokens. Each turn costs one. When they run out, keep guessing
+using only earlier clues. One wrong guess now ends the game.
 
-The [game](js/game.js) draws 25 cards from a [list of 300 German words](data/words.json).
-When you start another round in the same room or play consecutive local
-rounds, the previous 25 words sit out for one round.
+## Behind the game
 
-To keep colors from bunching up, the game places cards in random positions.
-A breadth-first search checks all eight directions, including diagonals,
-before accepting a placement. No connected group of one color exceeds four
-cards.
+### What makes a good word?
 
-The built-in [QR code generator](js/qr.js) renders an SVG directly in the
-browser. In local play the link encodes one digit per square and the starting
-side. The [code card](js/spymaster.js) reconstructs the map from the link.
+The same word can suggest very different clues depending on what else is on the board.
 
-In a live game, the QR code carries a private invitation. A [Cloudflare Worker](api/main.js)
-runs the same game logic in a Durable Object for each room. It sends a separate
-view to each device over WebSockets. The board receives the public moves and
-each phone receives its own key. Rooms expire after six hours without a move.
+| Clue | Words it connects | Meaning of *Krone* |
+| --- | --- | --- |
+| Wald (forest) | Kiefer, Krone, Stamm | The crown of a tree |
+| Monarchie (monarchy) | König, Königin, Krone | A royal crown |
+| Zahnarzt (dentist) | Mund, Kiefer, Krone | A dental crown |
 
-## Home screen and offline play
+**Kiefer** changes meaning too. In the forest it’s a pine tree. At the dentist’s
+it’s a jaw. That kind of ambiguity is one of the [selection criteria](GUIDELINES.md)
+for the [German word list](data/words.json).
 
-You can play without installing anything. If your browser offers **Install**
-or **Add to Home Screen**, you can also launch the board from there.
+### How are the colors distributed?
 
-Before playing offline, open the board on the shared device and scan a code
-on each phone while online. On the first visit, let each page load fully,
-then reload it once while still connected. The [service worker](service-worker.js)
-caches pages as you visit them, so each device needs its own copy.
+The [game](js/game.js) deals 25 words at random, excluding the previous round’s
+words. To keep colors from clustering, it checks each placement with a
+breadth-first search. It skips any square that would connect more than four
+cards of the same color, even diagonally.
 
-Once cached, the same code card page can display new maps offline. Open the
-links in the same browser you used to prepare each phone. If the browser clears
-its cache, you’ll need to go online again.
+### Who sees which colors?
+
+In a live game, each room runs in a Cloudflare Durable Object. The
+[Worker](api/main.js) sends each device its own view over WebSockets.
+During play the board gets the words and the results of guesses. Each phone
+also gets the colors for its role.
+
+In Coop, the first yellow guess on a word leaves a yellow border on the board.
+The clue giver’s phone crosses out the word. The other phone keeps it in play
+because it might be green on that side.
+
+Connected phones follow each new round automatically. Reloading the same tab
+restores a live game. The [live room guide](api/README.md) explains how devices reconnect.
+
+### How does the game work without a server?
+
+If the board can’t connect when a game starts, the browser runs the same game
+logic as the Worker. The [QR code generator](js/qr.js) encodes the starting side
+and one digit per square in the link. The [code card](js/spymaster.js) on each phone
+turns those digits back into a grid of colors. Match the squares by position and scan again
+after each deal.
+
+## Installation and offline play
+
+You can play directly in the browser or add the game to your home screen.
+
+Before playing offline, open the board and scan a code on each phone while online.
+Let each page load fully, then reload it once. The [service worker](service-worker.js)
+saves the files on each device. Use the same browser on each phone when scanning
+future codes.
+
+## Credits
+
+- [Codenames](https://www.czechgames.com/games/codenames-2015) by Vlaada Chvátil
+  and [Codenames Duet](https://www.czechgames.com/games/codenames-duet-2017) by
+  Vlaada Chvátil and Scot Eaton, published by Czech Games Edition.
+- Web version by [Tino Sabetta](https://github.com/Tehes).
+- [Oswald](https://fonts.google.com/specimen/Oswald) via Google Fonts.
 
 ## License and usage
 
