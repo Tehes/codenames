@@ -129,31 +129,28 @@ future codes.
 
 ## Credits
 
-- [Codenames](https://www.czechgames.com/games/codenames-2015) by Vlaada Chvátil
-  and [Codenames Duet](https://www.czechgames.com/games/codenames-duet-2017) by
-  Vlaada Chvátil and Scot Eaton, published by Czech Games Edition.
-- Web version by [Tino Sabetta](https://github.com/Tehes).
-- [Oswald](https://fonts.google.com/specimen/Oswald) via Google Fonts.
+- Inspired by the board games Codenames and Codenames Duet.
+- Original [SVG card grid](svg/card-grid.svg) created for Codenames Web.
+- [Oswald](https://fonts.google.com/specimen/Oswald) by the Oswald Project Authors
+  ([SIL Open Font License](https://github.com/google/fonts/blob/main/ofl/oswald/OFL.txt)).
 
 ## License and usage
 
-The [Project Source-Available License v1.0](LICENSE.txt) applies only to the
-original code and other materials Tino Sabetta created for Codenames Web.
-It grants no rights to the Codenames board game, its name, trademarks, artwork,
-rules or other game materials. Third-party materials retain their own terms.
+This project is source-available. Its license does not qualify as open source.
 
-You may view, download and modify the covered materials for personal,
-educational and non-commercial purposes. Commercial use, paid hosting and
-resale require prior written permission from the copyright holder.
+You may view and modify the code for personal, educational, and non-commercial purposes.
 
-If you publicly redistribute Codenames Web or a modified version, you must
+If you publicly redistribute this project or a modified version, you must
 
-- prominently credit Codenames Web and link to the [original repository](https://github.com/Tehes/codenames)
-- visibly credit Codenames Web and Tino Sabetta with that link wherever technically and contextually appropriate
-- clearly identify any modified version as modified and unofficial
+- prominently link to the [original project repository](https://github.com/Tehes/codenames)
+- visibly credit Codenames Web and Tino Sabetta wherever technically and contextually appropriate
+- clearly mark any modified version as modified and unofficial
 
-You may not present your version as the original project or imply that
-Tino Sabetta endorses it.
+Commercial use, paid hosting, and resale require prior written permission.
+Misleading rebranding is prohibited.
+
+See the [full project license](LICENSE.txt) for details, including the exclusions for
+third-party materials and the underlying board game.
 
 ## Disclaimer
 
